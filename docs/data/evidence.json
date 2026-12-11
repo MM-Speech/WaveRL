@@ -1,0 +1,309 @@
+{
+  "bootstrap": {
+    "source": "tab:statistical-significance",
+    "iterations": 10000,
+    "seed": 42,
+    "samples": {
+      "VStyle": 761,
+      "EchoMind": 1137,
+      "Seed-TTS-Eval": 1088
+    },
+    "metrics": [
+      "VStyle Overall",
+      "VES",
+      "EmoAlign (pp)",
+      "WER (pp)"
+    ],
+    "rows": [
+      {
+        "family": "Fun-Audio-Chat-8B",
+        "baseline": "Base",
+        "metrics": [
+          {
+            "delta": 0.322,
+            "low": 0.224,
+            "high": 0.422
+          },
+          {
+            "delta": 0.23,
+            "low": 0.135,
+            "high": 0.329
+          },
+          {
+            "delta": 6.684,
+            "low": 3.87,
+            "high": 9.587
+          },
+          {
+            "delta": 0.113,
+            "low": -0.093,
+            "high": 0.343
+          }
+        ]
+      },
+      {
+        "family": "Fun-Audio-Chat-8B",
+        "baseline": "SFT (LLM-Text)",
+        "metrics": [
+          {
+            "delta": 0.083,
+            "low": -0.003,
+            "high": 0.17
+          },
+          {
+            "delta": 0.1,
+            "low": 0.005,
+            "high": 0.196
+          },
+          {
+            "delta": 7.74,
+            "low": 4.661,
+            "high": 10.908
+          },
+          {
+            "delta": 0.351,
+            "low": 0.093,
+            "high": 0.629
+          }
+        ]
+      },
+      {
+        "family": "Fun-Audio-Chat-8B",
+        "baseline": "GRPO (Discrete Reward)",
+        "metrics": [
+          {
+            "delta": 0.102,
+            "low": 0.019,
+            "high": 0.187
+          },
+          {
+            "delta": 0.23,
+            "low": 0.132,
+            "high": 0.326
+          },
+          {
+            "delta": 7.74,
+            "low": 4.749,
+            "high": 10.73
+          },
+          {
+            "delta": 0.313,
+            "low": 0.081,
+            "high": 0.556
+          }
+        ]
+      },
+      {
+        "family": "Fun-Audio-Chat-8B",
+        "baseline": "OPD (CV3)",
+        "metrics": [
+          {
+            "delta": 0.306,
+            "low": 0.222,
+            "high": 0.391
+          },
+          {
+            "delta": 0.193,
+            "low": 0.096,
+            "high": 0.29
+          },
+          {
+            "delta": 7.564,
+            "low": 4.573,
+            "high": 10.554
+          },
+          {
+            "delta": 0.435,
+            "low": 0.185,
+            "high": 0.696
+          }
+        ]
+      },
+      {
+        "family": "Fun-Audio-Chat-8B",
+        "baseline": "w/o Semantic Reward",
+        "metrics": [
+          {
+            "delta": 0.157,
+            "low": 0.067,
+            "high": 0.25
+          },
+          {
+            "delta": 0.158,
+            "low": 0.062,
+            "high": 0.255
+          },
+          {
+            "delta": 2.199,
+            "low": -0.528,
+            "high": 4.925
+          },
+          {
+            "delta": 0.065,
+            "low": -0.141,
+            "high": 0.279
+          }
+        ]
+      },
+      {
+        "family": "StepAudio2-mini",
+        "baseline": "Base",
+        "metrics": [
+          {
+            "delta": 0.286,
+            "low": 0.184,
+            "high": 0.392
+          },
+          {
+            "delta": 0.174,
+            "low": 0.067,
+            "high": 0.28
+          },
+          {
+            "delta": -0.352,
+            "low": -2.463,
+            "high": 1.759
+          },
+          {
+            "delta": -0.129,
+            "low": -0.38,
+            "high": 0.11
+          }
+        ]
+      },
+      {
+        "family": "StepAudio2-mini",
+        "baseline": "SFT (LLM-Text)",
+        "metrics": [
+          {
+            "delta": 0.047,
+            "low": -0.046,
+            "high": 0.14
+          },
+          {
+            "delta": 0.075,
+            "low": -0.03,
+            "high": 0.179
+          },
+          {
+            "delta": 0.264,
+            "low": -1.935,
+            "high": 2.463
+          },
+          {
+            "delta": -0.048,
+            "low": -0.3,
+            "high": 0.195
+          }
+        ]
+      },
+      {
+        "family": "StepAudio2-mini",
+        "baseline": "GRPO (Discrete Reward)",
+        "metrics": [
+          {
+            "delta": 0.118,
+            "low": 0.027,
+            "high": 0.207
+          },
+          {
+            "delta": 0.204,
+            "low": 0.099,
+            "high": 0.307
+          },
+          {
+            "delta": 0.352,
+            "low": -1.759,
+            "high": 2.463
+          },
+          {
+            "delta": 0.106,
+            "low": -0.093,
+            "high": 0.31
+          }
+        ]
+      },
+      {
+        "family": "StepAudio2-mini",
+        "baseline": "w/o Semantic Reward",
+        "metrics": [
+          {
+            "delta": 0.837,
+            "low": 0.724,
+            "high": 0.952
+          },
+          {
+            "delta": 0.246,
+            "low": 0.139,
+            "high": 0.357
+          },
+          {
+            "delta": 1.495,
+            "low": -0.352,
+            "high": 3.342
+          },
+          {
+            "delta": -0.133,
+            "low": -0.313,
+            "high": 0.046
+          }
+        ]
+      }
+    ]
+  },
+  "agreement": {
+    "source": "fig:human_agreement",
+    "samples": 286,
+    "rows": [
+      {
+        "method": "Gemini-3.1-Pro-Preview",
+        "configuration": "Reference judge",
+        "correct": 238,
+        "incorrect": 48,
+        "accuracy": 83.22
+      },
+      {
+        "method": "Qwen3-TTS",
+        "configuration": "Raw likelihood",
+        "correct": 203,
+        "incorrect": 83,
+        "accuracy": 70.98
+      },
+      {
+        "method": "Qwen3-TTS",
+        "configuration": "+ Silence mask",
+        "correct": 227,
+        "incorrect": 59,
+        "accuracy": 79.37
+      },
+      {
+        "method": "Qwen3-TTS",
+        "configuration": "+ Mask + quality",
+        "correct": 222,
+        "incorrect": 64,
+        "accuracy": 77.62
+      },
+      {
+        "method": "CosyVoice3",
+        "configuration": "Raw likelihood",
+        "correct": 219,
+        "incorrect": 67,
+        "accuracy": 76.57
+      },
+      {
+        "method": "CosyVoice3",
+        "configuration": "+ Silence mask",
+        "correct": 236,
+        "incorrect": 50,
+        "accuracy": 82.52
+      },
+      {
+        "method": "CosyVoice3",
+        "configuration": "+ Mask + quality",
+        "correct": 238,
+        "incorrect": 48,
+        "accuracy": 83.22
+      }
+    ]
+  }
+}
