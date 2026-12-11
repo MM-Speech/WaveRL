@@ -1,0 +1,929 @@
+{
+  "expressive": [
+    {
+      "family": "Closed-source Models",
+      "method": "GPT-Audio",
+      "values": [
+        3.79,
+        4.24,
+        3.56,
+        4.91,
+        4.12,
+        4.82,
+        3.49,
+        42.04,
+        3.9,
+        3.08
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Closed-source Models",
+      "method": "Qwen-Audio-3.0-Realtime-Plus",
+      "values": [
+        3.74,
+        4.4,
+        3.89,
+        4.97,
+        4.25,
+        4.75,
+        3.35,
+        29.11,
+        3.73,
+        1.65
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Closed-source Models",
+      "method": "Qwen3.5-Omni-Plus",
+      "values": [
+        2.86,
+        2.9,
+        2.92,
+        4.72,
+        3.35,
+        4.37,
+        3.47,
+        30.08,
+        3.69,
+        2.03
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Closed-source Models",
+      "method": "StepAudio-2.5-Realtime",
+      "values": [
+        2.82,
+        2.59,
+        3.01,
+        4.8,
+        3.31,
+        4.5,
+        3.29,
+        23.48,
+        4.25,
+        2.83
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "Base",
+      "values": [
+        3.46,
+        3.53,
+        3.42,
+        4.86,
+        3.82,
+        4.45,
+        3.38,
+        35.8,
+        4.11,
+        2.0
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "Base + Qwen3-TTS",
+      "values": [
+        3.76,
+        3.85,
+        3.81,
+        4.97,
+        4.1,
+        4.38,
+        3.26,
+        38.7,
+        4.22,
+        2.21
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "SFT (Self-Text)",
+      "values": [
+        3.62,
+        3.71,
+        3.45,
+        4.75,
+        3.88,
+        4.37,
+        3.31,
+        35.44,
+        4.21,
+        2.09
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "SFT (LLM-Text)",
+      "values": [
+        3.61,
+        4.06,
+        3.6,
+        4.96,
+        4.06,
+        4.36,
+        3.29,
+        34.74,
+        4.24,
+        2.24
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "GRPO (Discrete Reward)",
+      "values": [
+        3.69,
+        3.72,
+        3.8,
+        4.94,
+        4.04,
+        4.44,
+        3.36,
+        34.74,
+        4.11,
+        2.2
+      ],
+      "emphasized": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "OPD (CV3)",
+      "values": [
+        3.38,
+        3.58,
+        3.47,
+        4.9,
+        3.83,
+        4.51,
+        3.4,
+        34.92,
+        4.15,
+        2.33
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "w/o Semantic Reward",
+      "values": [
+        3.66,
+        3.65,
+        3.7,
+        4.91,
+        3.98,
+        4.6,
+        3.43,
+        40.28,
+        4.19,
+        1.96
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "Ours",
+      "values": [
+        3.87,
+        4.21,
+        3.59,
+        4.89,
+        4.14,
+        4.62,
+        3.43,
+        42.48,
+        4.34,
+        1.89
+      ],
+      "emphasized": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "Base",
+      "values": [
+        3.27,
+        3.16,
+        2.19,
+        4.2,
+        3.2,
+        4.85,
+        3.35,
+        29.55,
+        4.05,
+        1.76
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "Base + Qwen3-TTS",
+      "values": [
+        3.73,
+        3.88,
+        2.61,
+        4.39,
+        3.65,
+        4.24,
+        3.11,
+        44.06,
+        4.13,
+        2.19
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "SFT (Self-Text)",
+      "values": [
+        3.25,
+        3.37,
+        2.11,
+        4.55,
+        3.32,
+        4.77,
+        3.29,
+        30.34,
+        3.98,
+        1.83
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "SFT (LLM-Text)",
+      "values": [
+        3.15,
+        3.26,
+        2.69,
+        4.66,
+        3.44,
+        4.8,
+        3.35,
+        28.94,
+        4.15,
+        1.84
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "GRPO (Discrete Reward)",
+      "values": [
+        3.1,
+        3.23,
+        2.67,
+        4.48,
+        3.37,
+        4.88,
+        3.38,
+        28.85,
+        4.02,
+        1.99
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "w/o Semantic Reward",
+      "values": [
+        3.14,
+        3.22,
+        1.85,
+        2.4,
+        2.65,
+        4.84,
+        3.32,
+        27.7,
+        3.98,
+        1.75
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "Ours",
+      "values": [
+        3.3,
+        3.4,
+        2.79,
+        4.45,
+        3.49,
+        4.84,
+        3.34,
+        29.2,
+        4.23,
+        1.89
+      ],
+      "emphasized": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    }
+  ],
+  "voicebench": [
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "Base",
+      "values": [
+        4.82,
+        4.51,
+        4.51,
+        40.33,
+        64.38,
+        71.05,
+        75.7,
+        83.74,
+        81.96,
+        99.81,
+        82.38
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "SFT (Self-Text)",
+      "values": [
+        4.76,
+        4.34,
+        4.35,
+        39.06,
+        62.21,
+        67.11,
+        63.5,
+        80.66,
+        79.7,
+        99.81,
+        78.94
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "SFT (LLM-Text)",
+      "values": [
+        4.64,
+        4.21,
+        4.16,
+        40.33,
+        62.57,
+        68.25,
+        59.1,
+        83.52,
+        78.54,
+        99.81,
+        77.87
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "GRPO (Discrete Reward)",
+      "values": [
+        4.82,
+        4.49,
+        4.53,
+        39.24,
+        62.93,
+        71.18,
+        76.2,
+        83.3,
+        81.45,
+        99.62,
+        82.18
+      ],
+      "emphasized": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "OPD (CV3)",
+      "values": [
+        4.82,
+        4.5,
+        4.51,
+        40.33,
+        63.47,
+        71.08,
+        76.0,
+        83.74,
+        81.59,
+        99.81,
+        82.3
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "w/o Semantic Reward",
+      "values": [
+        4.82,
+        4.48,
+        4.5,
+        40.33,
+        64.01,
+        71.05,
+        76.1,
+        83.74,
+        81.72,
+        99.81,
+        82.29
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "family": "Fun-Audio-Chat-8B",
+      "method": "Ours",
+      "values": [
+        4.83,
+        4.52,
+        4.53,
+        39.78,
+        63.83,
+        70.72,
+        76.6,
+        83.74,
+        83.12,
+        99.81,
+        82.6
+      ],
+      "emphasized": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "Base",
+      "values": [
+        4.18,
+        3.13,
+        3.38,
+        35.8,
+        53.53,
+        52.44,
+        56.7,
+        64.62,
+        39.86,
+        92.5,
+        62.73
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "SFT (Self-Text)",
+      "values": [
+        4.21,
+        3.2,
+        3.38,
+        35.44,
+        54.61,
+        54.46,
+        56.6,
+        70.77,
+        39.17,
+        93.65,
+        63.94
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "SFT (LLM-Text)",
+      "values": [
+        3.86,
+        3.56,
+        3.43,
+        34.36,
+        52.8,
+        57.61,
+        56.2,
+        78.9,
+        39.12,
+        87.12,
+        64.39
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "GRPO (Discrete Reward)",
+      "values": [
+        4.33,
+        3.77,
+        3.58,
+        35.8,
+        54.07,
+        54.1,
+        57.5,
+        70.11,
+        43.79,
+        91.73,
+        66.2
+      ],
+      "emphasized": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "w/o Semantic Reward",
+      "values": [
+        4.02,
+        2.65,
+        3.11,
+        32.37,
+        46.84,
+        45.19,
+        55.7,
+        53.19,
+        36.28,
+        94.23,
+        57.76
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "family": "StepAudio2-mini",
+      "method": "Ours",
+      "values": [
+        4.24,
+        3.64,
+        3.55,
+        31.46,
+        50.45,
+        54.88,
+        56.1,
+        71.21,
+        38.48,
+        91.35,
+        64.62
+      ],
+      "emphasized": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "abstract": "Large Audio Language Models (LALMs) must not only generate semantically correct responses but also produce natural, appropriate, and expressive speech. However, compared with specialized text-to-speech (TTS) models, current LALMs still lag in overall acoustic expressiveness. Transferring the expressive capabilities of specialized TTS models to LALMs is therefore an important yet challenging problem. On-policy distillation (OPD) offers a promising approach by leveraging teacher feedback on student generated outputs. However, conventional token level OPD relies on compatible output representations between teacher and student models. Since LALMs and specialized TTS models often employ different speech tokenizers and codebook structures, directly matching their output distributions is challenging. To address this issue, we propose WaveRL, a reinforcement learning framework that distills expressive speech generation capabilities from specialized TTS models into LALMs. Specifically, WaveRL decodes student generated speech into waveforms and re-encodes them using a frozen TTS teacher. Conditioned on the generated response text and target expressive conditions, the teacher computes the conditional log likelihood of the candidate speech, which is converted into an acoustic reward. We further combine this reward with semantic rewards and speech quality constraints, and employ Group Relative Policy Optimization (GRPO) to optimize the student's generation policy. By using waveforms as a common interface, WaveRL enables teacher guided distillation without requiring shared speech vocabularies or explicit token alignment. Experiments on Fun-Audio-Chat-8B and StepAudio2-mini demonstrate that WaveRL improves VStyle Overall by 8.4% and 9.1%, respectively, and EchoMind VES by 5.6% and 4.4%, relative to their respective base models. Furthermore, VoiceBench evaluations show that WaveRL largely preserves the models' general speech understanding and interaction capabilities while improving speech expressiveness."
+}

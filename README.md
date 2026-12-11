@@ -2,7 +2,7 @@
 
 **Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models**
 
-[Project Page](https://leungtianle.github.io/WaveRL/) · [Code](Code/) · [English Guide](Code/README.md) · [中文指南](Code/README.zh-CN.md)
+[Project Page](https://mm-speech.github.io/WaveRL/) · [Code](Code/) · [English Guide](Code/README.md) · [中文指南](Code/README.zh-CN.md)
 
 WaveRL transfers expressive speech capabilities from specialized text-to-speech teachers to large audio language models. It bridges different speech tokenizers through waveforms and combines teacher likelihood, semantic rewards, and speech quality constraints to train the student with GRPO. The trained student retains its native speech generation architecture and does not require the external TTS teacher at inference time.
 
@@ -17,7 +17,7 @@ WaveRL transfers expressive speech capabilities from specialized text-to-speech 
 
 - **Two student architectures:** Fun-Audio-Chat-8B and StepAudio2-mini.
 - **Improved expressiveness:** VStyle Overall improves by **8.4%** and **9.1%** relative to the respective base models, while largely preserving general speech capabilities.
-- **Audio and experiments:** Visit the [project page](https://leungtianle.github.io/WaveRL/) for paired audio examples, the method overview, benchmark results, ablations, and human evaluations.
+- **Audio and experiments:** Visit the [project page](https://mm-speech.github.io/WaveRL/) for paired audio examples, the method overview, benchmark results, ablations, and human evaluations.
 
 ## Getting Started
 
