@@ -179,7 +179,7 @@ function wireControls() {
 async function main() {
   try {
     const [samples, results] = await Promise.all(["data/samples.json", "data/results.json"].map(async (path) => {
-      const response = await fetch(path);
+      const response = await fetch(path, { cache: "no-cache" });
       if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
       return response.json();
     }));
