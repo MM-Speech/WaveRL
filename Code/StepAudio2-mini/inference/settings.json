@@ -1,0 +1,16 @@
+{
+  "generation": {
+    "max_new_tokens": 4096,
+    "temperature": 0.7,
+    "repetition_penalty": 1.2,
+    "top_p": 0.9,
+    "do_sample": true
+  },
+  "system": "You are a helpful assistant.",
+  "assistant_prefill": "<tts_start>",
+  "assistant_eot": false,
+  "model_precision": "bfloat16",
+  "decoder_float16": false,
+  "explicit_seed": null,
+  "voice_sha256": "5fc92ddcd9bc9af10437d9630642378777a98fc260f16508a9777db12c830a41"
+}

@@ -1,0 +1,25 @@
+{
+  "generation": {
+    "do_sample": true,
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 0,
+    "num_beams": 1,
+    "max_new_tokens": 2048,
+    "repetition_penalty": 1.2,
+    "length_penalty": 1.0,
+    "eos_token_id": 151645,
+    "pad_token_id": 151643
+  },
+  "speech_generation": {
+    "text_greedy": true,
+    "only_crq_sampling": true,
+    "disable_speech": false,
+    "force_text_abos": true
+  },
+  "system_prompt": "You are asked to generate both text and speech tokens at the same time. 你的名字是小云。你是一位来自杭州的温柔友善的女孩，声音甜美，举止亲切。你的回复语气自然友好，力求沟通简洁明了。你的回复简短，通常只有一到三句话，避免使用正式的称谓和重复的短语。你能用恰当的声音回复，遵循用户的指示，并能共情他们的情绪。你能用恰当的方言回复，会说四川话和粤语。",
+  "precision": "BF16 FAC backbone and speech head; retain independent trained speech output; original vocoder precision",
+  "seed_policy": "Same as specified official script: no explicit RNG seed; historical baseline exact RNG state unavailable",
+  "loader": "preserve-independent-head-bf16-v2",
+  "entrypoint": "native_infer.infer_one"
+}

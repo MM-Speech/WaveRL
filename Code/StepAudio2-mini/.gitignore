@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+paths.local.json
+configs.local.json
+outputs/

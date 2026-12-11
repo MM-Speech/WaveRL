@@ -1,0 +1,7 @@
+{
+  "student_model": "/path/to/base-model",
+  "teacher_model": "/path/to/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "asr_model": "/path/to/Qwen3-ASR-1.7B",
+  "data": "/path/to/final-train.jsonl",
+  "text_judge_model": "/path/to/Qwen3.8-27B"
+}
