@@ -29,5 +29,3 @@ WaveRL 通过波形连接不同语音表示，将专业 TTS 模型的表达能�
 | StepAudio2-mini | [English](Code/StepAudio2-mini/README.md) · [中文](Code/StepAudio2-mini/README.zh-CN.md) |
 
 The guides cover environment setup, local resource paths, training, and inference. The experiments were trained on **PPU-ZW810 accelerators**.
-
-Website source is in [`docs/`](docs/), published with GitHub Pages.
