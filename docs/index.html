@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="styles.css?v=audio-display-20261211">
   <link rel="stylesheet" href="method-flow.css">
   <link rel="stylesheet" href="experiments.css">
-  <link rel="stylesheet" href="editorial.css?v=audio-display-20261211">
+  <link rel="stylesheet" href="editorial.css?v=audio-pagination-20261211">
   <script src="method-flow.js" defer></script>
-  <script src="app.js?v=readme-abstract-20261211" defer></script>
+  <script src="app.js?v=audio-pagination-20261211" defer></script>
   <script src="experiments.js?v=paper-20261211" defer></script>
   <script src="evidence.js?v=paper-20261211" defer></script>
 </head>
@@ -61,6 +61,11 @@
         </div>
         <div class="demo-context"><p id="sample-count" role="status">Loading paired examples…</p></div>
         <div class="demo-grid" id="demo-grid" aria-label="Paired audio examples"></div>
+        <nav class="demo-pagination" id="demo-pagination" aria-label="Audio example pages" hidden>
+          <button class="button button-secondary" id="demo-previous" type="button" aria-label="Previous audio examples" aria-controls="demo-grid" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>Previous</button>
+          <span class="demo-page-status" id="demo-page-status">Page 1</span>
+          <button class="button button-secondary" id="demo-next" type="button" aria-label="Next audio examples" aria-controls="demo-grid" disabled>Next<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
+        </nav>
         <p class="selection-note">Selected VStyle examples: 20 Fun-Audio-Chat-8B pairs and 21 StepAudio2-mini pairs, each with a spoken user input. The 50-sample human preference study and aggregate benchmark results are reported separately below.</p>
         <noscript><p>Enable JavaScript for the interactive audio comparisons.</p></noscript>
       </div>

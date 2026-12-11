@@ -74,9 +74,14 @@ h1 { max-width: 1080px; margin-inline: auto; font-family: var(--sans); font-size
 .segmented button { padding: 11px 15px; margin-bottom: -1px; border-bottom: 2px solid transparent; border-radius: 0; font-size: 14px; background: transparent; }
 .segmented button.is-active { color: var(--accent); background: transparent; border-bottom-color: var(--accent); }
 .segmented button:not(.is-active):hover { background: transparent; color: var(--ink); }
-.demo-toolbar { margin-top: 28px; }
+.demo-toolbar { margin-top: 28px; scroll-margin-top: 12px; }
 .demo-context { font-size: 13px; margin: 17px 0 6px; }
 .demo-grid { grid-template-columns: 1fr; gap: 0; }
+.demo-pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
+.demo-pagination .button { min-height: 44px; padding: 8px 14px; border-radius: 4px; }
+.demo-pagination .button svg { width: 16px; height: 16px; }
+.demo-pagination .button:disabled { opacity: .4; background: #fff; border-color: #d4d4d4; }
+.demo-page-status { min-width: 84px; color: var(--muted); font-size: 14px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .demo-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 22px 0 25px; overflow: visible; }
 .demo-card-top { grid-column: 1 / -1; font-size: 13px; margin-bottom: 19px; }
 .category-tag { color: var(--ink); font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; }
@@ -274,6 +279,9 @@ tbody td.best, tbody tr.ours-row td.best { text-decoration: none; font-weight: 7
   .segmented button { font-size: 13px; padding: 11px 7px; }
   .demo-toolbar { margin-top: 26px; }
   .demo-context { font-size: 13px; }
+  .demo-pagination { gap: 8px; }
+  .demo-pagination .button { padding: 8px 10px; font-size: 13px; }
+  .demo-page-status { min-width: 76px; font-size: 13px; }
   .demo-card { grid-template-columns: 1fr; padding: 21px 0 24px; gap: 0; }
   .demo-card-top { font-size: 12px; gap: 10px; margin-bottom: 18px; }
   .category-tag { font-size: 14px; }

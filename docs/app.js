@@ -3,8 +3,9 @@
 const state = {
   samples: [], results: null,
   demoFamily: "Fun-Audio-Chat-8B", resultFamily: "Fun-Audio-Chat-8B",
-  benchmark: "expressive",
+  benchmark: "expressive", demoPage: 0,
 };
+const DEMO_PAGE_SIZE = 4;
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -111,13 +112,31 @@ function renderSamples() {
   const categories = ["acoustic_attributes", "instruction", "role_play", "empathy"];
   const groups = categories.map((category) => familySamples.filter((sample) => sample.category === category));
   const samples = Array.from({length: Math.max(0, ...groups.map((group) => group.length))}, (_, index) => index).flatMap((index) => groups.map((group) => group[index]).filter(Boolean));
-  $("#sample-count").textContent = `${samples.length} paired examples`;
-  $("#demo-grid").innerHTML = samples.map((sample) => `<article class="demo-card" data-sample="${sample.key}">
+  const totalPages = Math.max(1, Math.ceil(samples.length / DEMO_PAGE_SIZE));
+  state.demoPage = Math.max(0, Math.min(state.demoPage, totalPages - 1));
+  const start = state.demoPage * DEMO_PAGE_SIZE;
+  const visibleSamples = samples.slice(start, start + DEMO_PAGE_SIZE);
+  $("#sample-count").textContent = samples.length ? `${start + 1}–${start + visibleSamples.length} of ${samples.length} paired examples` : "No paired examples available.";
+  $("#demo-grid").innerHTML = visibleSamples.map((sample) => `<article class="demo-card" data-sample="${sample.key}">
     <div class="demo-card-top"><span class="category-tag">${sample.category_label}</span></div>
     ${userMarkup(sample)}
     ${audioMarkup(sample, "Base")}${audioMarkup(sample, "Ours")}
   </article>`).join("");
+  $("#demo-pagination").hidden = totalPages <= 1;
+  $("#demo-page-status").textContent = `Page ${state.demoPage + 1} of ${totalPages}`;
+  $("#demo-previous").disabled = state.demoPage === 0;
+  $("#demo-next").disabled = state.demoPage === totalPages - 1;
   wireAudio();
+}
+
+function changeDemoPage(direction) {
+  state.demoPage += direction;
+  renderSamples();
+  $("#demo-grid .play-button")?.focus({ preventScroll: true });
+  $("#listen .demo-toolbar").scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    block: "start",
+  });
 }
 
 const expressiveHeaders = ["Acous.", "Instr.", "Role play", "Empathy", "Overall", "NISQA", "DNSMOS", "EmoAlign (%)", "VES", "WER (%) ↓"];
@@ -150,9 +169,12 @@ function renderResults() {
 function wireControls() {
   $$("[data-demo-family]").forEach((button) => button.addEventListener("click", () => {
     state.demoFamily = button.dataset.demoFamily;
+    state.demoPage = 0;
     $$("[data-demo-family]").forEach((item) => { const active = item === button; item.classList.toggle("is-active", active); item.setAttribute("aria-pressed", String(active)); });
     renderSamples();
   }));
+  $("#demo-previous").addEventListener("click", () => changeDemoPage(-1));
+  $("#demo-next").addEventListener("click", () => changeDemoPage(1));
   $$("[data-result-family]").forEach((button) => button.addEventListener("click", () => {
     state.resultFamily = button.dataset.resultFamily;
     $$("[data-result-family]").forEach((item) => { const active = item === button; item.classList.toggle("is-active", active); item.setAttribute("aria-pressed", String(active)); });
@@ -190,6 +212,7 @@ async function main() {
     document.documentElement.dataset.ready = "true";
   } catch (error) {
     $("#sample-count").textContent = "The page data could not be loaded.";
+    $("#demo-pagination").hidden = true;
     $("#demo-grid").innerHTML = '<p class="load-error">Please reload the page to try again.</p>';
     console.error(error);
   }
