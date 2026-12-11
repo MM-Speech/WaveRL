@@ -10,12 +10,12 @@
   <meta property="og:type" content="website">
   <title>WaveRL — Expressive Speech Distillation</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=dark-red-20261210">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=audio-display-20261211">
   <link rel="stylesheet" href="method-flow.css">
   <link rel="stylesheet" href="experiments.css">
-  <link rel="stylesheet" href="editorial.css?v=project-intro-20261211">
+  <link rel="stylesheet" href="editorial.css?v=audio-display-20261211">
   <script src="method-flow.js" defer></script>
-  <script src="app.js?v=paper-audit-20261211" defer></script>
+  <script src="app.js?v=audio-display-20261211" defer></script>
   <script src="experiments.js?v=paper-20261211" defer></script>
   <script src="evidence.js?v=paper-20261211" defer></script>
 </head>
@@ -58,12 +58,10 @@
         <div class="section-heading split-heading"><div><h2 id="listen-title">Audio comparisons</h2></div><p>Listen to the user's question, then compare how Base and Ours respond to the same speech input. Listen for differences in emotion, pace, pitch, and delivery.</p></div>
         <div class="demo-toolbar">
           <div class="segmented" role="group" aria-label="Audio model family"><button type="button" class="is-active" data-demo-family="Fun-Audio-Chat-8B" aria-pressed="true">Fun-Audio-Chat-8B</button><button type="button" data-demo-family="StepAudio2-mini" aria-pressed="false">StepAudio2-mini</button></div>
-          <label class="category-select"><span class="sr-only">Filter by VStyle category</span><select id="category-filter"><option value="all">All categories</option><option value="acoustic_attributes">Acoustic attributes</option><option value="instruction">Expressive instructions</option><option value="role_play">Role play</option><option value="empathy">Empathy</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></label>
         </div>
         <div class="demo-context"><p id="sample-count" role="status">Loading paired examples…</p></div>
         <div class="demo-grid" id="demo-grid" aria-label="Paired audio examples"></div>
-        <div class="demo-more"><button class="button button-secondary" id="more-examples" type="button" hidden>Show more examples</button></div>
-        <p class="selection-note">Selected VStyle examples: 20 Fun-Audio-Chat-8B pairs and 21 StepAudio2-mini pairs, each with a spoken user input. Wording is matched where indicated; other pairs use different replies to the same spoken request. These are selected illustrations. The 50-sample human preference study and aggregate benchmark results are reported separately below.</p>
+        <p class="selection-note">Selected VStyle examples: 20 Fun-Audio-Chat-8B pairs and 21 StepAudio2-mini pairs, each with a spoken user input. The 50-sample human preference study and aggregate benchmark results are reported separately below.</p>
         <noscript><p>Enable JavaScript for the interactive audio comparisons.</p></noscript>
       </div>
     </section>

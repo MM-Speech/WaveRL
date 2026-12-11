@@ -3,7 +3,7 @@
 const state = {
   samples: [], results: null,
   demoFamily: "Fun-Audio-Chat-8B", resultFamily: "Fun-Audio-Chat-8B",
-  category: "all", benchmark: "expressive", visible: 4,
+  benchmark: "expressive",
 };
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -11,7 +11,6 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (c) => ({"&":"&a
 const clock = (value) => `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, "0")}`;
 const playIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 3 11 7-11 7Z"/></svg>';
 const pauseIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h4v14H5Zm7 0h4v14h-4Z"/></svg>';
-const categoryLabels = { acoustic_attributes: "Acoustic attributes", instruction: "Expressive instructions", role_play: "Role play", empathy: "Empathy" };
 
 function stopAudio() {
   $$("audio").forEach((audio) => audio.pause());
@@ -108,26 +107,16 @@ function wireAudio() {
 function renderSamples() {
   stopAudio();
   const familySamples = state.samples.filter((sample) => sample.family === state.demoFamily);
-  const availableCategories = Object.keys(categoryLabels).filter((category) => familySamples.some((sample) => sample.category === category));
-  if (state.category !== "all" && !availableCategories.includes(state.category)) state.category = "all";
-  $("#category-filter").innerHTML = '<option value="all">All categories</option>' + availableCategories.map((category) => `<option value="${category}">${categoryLabels[category]}</option>`).join("");
-  $("#category-filter").value = state.category;
-  let samples = familySamples.filter((sample) => state.category === "all" || sample.category === state.category);
-  if (state.category === "all") {
-    // Rotate categories so the first examples cover different speaking tasks.
-    const categories = ["acoustic_attributes", "instruction", "role_play", "empathy"];
-    const groups = categories.map((category) => samples.filter((s) => s.category === category));
-    samples = Array.from({length: Math.max(...groups.map((group) => group.length))}, (_, index) => index).flatMap((index) => groups.map((group) => group[index]).filter(Boolean));
-  }
-  const visible = samples.slice(0, state.visible);
-  $("#sample-count").textContent = `${visible.length} of ${samples.length} paired examples`;
-  $("#demo-grid").innerHTML = visible.map((sample) => `<article class="demo-card" data-sample="${sample.key}">
-    <div class="demo-card-top"><span class="category-tag">${sample.category_label}</span><span>${sample.content_matched ? "Matched words" : "Different wording"} · #${sample.id}</span></div>
+  // Keep the existing order, alternating between speaking tasks.
+  const categories = ["acoustic_attributes", "instruction", "role_play", "empathy"];
+  const groups = categories.map((category) => familySamples.filter((sample) => sample.category === category));
+  const samples = Array.from({length: Math.max(0, ...groups.map((group) => group.length))}, (_, index) => index).flatMap((index) => groups.map((group) => group[index]).filter(Boolean));
+  $("#sample-count").textContent = `${samples.length} paired examples`;
+  $("#demo-grid").innerHTML = samples.map((sample) => `<article class="demo-card" data-sample="${sample.key}">
+    <div class="demo-card-top"><span class="category-tag">${sample.category_label}</span></div>
     ${userMarkup(sample)}
     ${audioMarkup(sample, "Base")}${audioMarkup(sample, "Ours")}
   </article>`).join("");
-  $("#more-examples").hidden = visible.length >= samples.length;
-  $("#more-examples").textContent = `Show ${Math.min(4, samples.length - visible.length)} more examples`;
   wireAudio();
 }
 
@@ -161,12 +150,9 @@ function renderResults() {
 function wireControls() {
   $$("[data-demo-family]").forEach((button) => button.addEventListener("click", () => {
     state.demoFamily = button.dataset.demoFamily;
-    state.visible = 4;
     $$("[data-demo-family]").forEach((item) => { const active = item === button; item.classList.toggle("is-active", active); item.setAttribute("aria-pressed", String(active)); });
     renderSamples();
   }));
-  $("#category-filter").addEventListener("change", (event) => { state.category = event.target.value; state.visible = 4; renderSamples(); });
-  $("#more-examples").addEventListener("click", () => { state.visible += 4; renderSamples(); });
   $$("[data-result-family]").forEach((button) => button.addEventListener("click", () => {
     state.resultFamily = button.dataset.resultFamily;
     $$("[data-result-family]").forEach((item) => { const active = item === button; item.classList.toggle("is-active", active); item.setAttribute("aria-pressed", String(active)); });
