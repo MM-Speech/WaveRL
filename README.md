@@ -6,8 +6,6 @@
 
 WaveRL transfers expressive speech capabilities from specialized text-to-speech teachers to large audio language models. It bridges different speech tokenizers through waveforms and combines teacher likelihood, semantic rewards, and speech quality constraints to train the student with GRPO. The trained student retains its native speech generation architecture and does not require the external TTS teacher at inference time.
 
-WaveRL 通过波形连接不同语音表示，将专业 TTS 模型的表达能力迁移到大音频语言模型。框架结合声学奖励、语义奖励和语音质量约束进行强化学习训练，支持 **Fun-Audio-Chat-8B** 与 **StepAudio2-mini**。
-
 ## Release Progress
 
 - [x] **Paper** — Manuscript ready; arXiv link to follow.
