@@ -55,6 +55,35 @@
 .flow-detail { background:#ffffffb8; border:1px solid #dfe9e2; border-radius:9px; padding:21px 10px; }
 .detail-label { font-size:13px; fill:#5e7168; } .detail-kicker { font-size:11px; fill:#7b8d83; letter-spacing:.5px; } .detail-math { font-family:var(--serif); font-size:21px; fill:#466756; }
 .detail-arrow { stroke:#99b1a4; stroke-width:1.4; fill:none; stroke-linejoin:round; }
+.fun-label { font-size:18px; fill:#304c43; font-weight:500; }
+.fun-caption { font-size:16px; fill:#60766c; }
+.fun-node>rect, .fun-token>rect { stroke-width:1.4; transition:fill .2s, stroke-width .2s; }
+.fun-shared>rect { fill:#f7edda; stroke:#c5a368; }
+.fun-text>rect, .fun-history-text { fill:#e8f4e6; stroke:#8db481; }
+.fun-speech>rect, .fun-history-speech { fill:#e6effa; stroke:#84a7d5; }
+.fun-input>rect { fill:#edf1f6; stroke:#bbcbd7; }
+.fun-input .fun-label { font-size:15px; }
+.fun-output>rect { fill:#fff4d8; stroke:#d6b66b; }
+.fun-edge { fill:none; stroke:#a9bcb2; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round; }
+.fun-edge.fun-text { stroke:#8db481; }
+.fun-edge.fun-shared, .fun-edge.fun-speech { stroke:#84a7d5; }
+.fun-feedback { stroke-dasharray:4 4; }
+.method-flow[data-generation-phase="text"] .fun-text>rect,
+.method-flow[data-generation-phase="text"] .fun-shared>rect { fill:#d9edce; stroke-width:2.5; }
+.method-flow[data-generation-phase^="speech"] [data-fun-node="speech-refined-head"]>rect,
+.method-flow[data-generation-phase="speech-1"] [data-refinement-step="1"]>rect,
+.method-flow[data-generation-phase="speech-2"] [data-refinement-step="2"]>rect,
+.method-flow[data-generation-phase="speech-3"] [data-refinement-step="3"]>rect,
+.method-flow[data-generation-phase="speech-4"] [data-refinement-step="4"]>rect,
+.method-flow[data-generation-phase="speech-5"] [data-refinement-step="5"]>rect { fill:#c3dafa; stroke-width:2.5; }
+.method-flow[data-generation-phase="waveform"] .fun-output>rect { fill:#ffe4a1; stroke-width:2.5; }
+.method-flow[data-generation-phase="waveform"] .fun-waveform .wave-bar { fill:#bd8a22; }
+.method-flow[data-generation-phase="feedback"] .fun-history>rect { stroke-width:2.5; }
+.method-flow[data-generation-phase="text"] .fun-edge.fun-text,
+.method-flow[data-generation-phase^="speech"] .fun-edge.fun-shared,
+.method-flow[data-generation-phase^="speech"] .fun-edge.fun-speech,
+.method-flow[data-generation-phase="waveform"] .fun-edge.fun-output,
+.method-flow[data-generation-phase="feedback"] .fun-edge.fun-history { stroke-width:2.5; stroke-dasharray:6 5; animation:signal-flow 1.6s linear infinite; }
 .probability-bar { fill:#d9d1e5; transform-box:fill-box; transform-origin:bottom; }
 .probability-bar.observed-token { fill:#8e7aaa; }
 .distribution-axis { stroke:#c9cfcd; stroke-width:1; fill:none; }

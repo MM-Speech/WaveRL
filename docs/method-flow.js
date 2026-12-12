@@ -42,7 +42,7 @@
   }).join("")}</g>`;
   const cells = (x, y, n, kind, size = 24, prefix = "u") => Array.from({length:n}, (_, i) => `<g class="token-cell" style="--cell:${i}"><rect class="${kind}" x="${x + i * (size + 5)}" y="${y}" width="${size}" height="22" rx="4"/>${text(`${prefix}${["₁", "₂", "₃", "₄", "₅", "₆"][i] || "…"}`, x + i * (size + 5) + size / 2, y + 15, "chip-label")}</g>`).join("");
   const featureGrid = (x, y, columns, rows, step = 8) => Array.from({length: columns * rows}, (_, i) => `<rect x="${x + i % columns * step}" y="${y + Math.floor(i / columns) * step}" width="${step - 2}" height="${step - 2}" rx="1" fill="#243b45" opacity="${.12 + Math.abs(Math.sin(i * 1.37)) * .66}"/>`).join("");
-  const detailSVG = (body, description) => `<svg viewBox="0 0 540 218" role="img" aria-label="${description}">${body}</svg>`;
+  const detailSVG = (body, description, height = 218) => `<svg viewBox="0 0 540 ${height}" role="img" aria-label="${description}">${body}</svg>`;
   const chip = (x, y, width, label, kind) => `<rect class="${kind}" x="${x}" y="${y}" width="${width}" height="30" rx="5"/>${text(label, x + width / 2, y + 20, "detail-label")}`;
 
   let architecture = "fun";
@@ -57,6 +57,9 @@
   const tabs = [...root.querySelectorAll("[data-flow-step]")];
 
   function renderOverview() {
+    root.querySelector('.flow-mobile [data-flow-stages="1"] span:last-child').textContent = architecture === "fun"
+      ? "Shared LLM → text conditioning → five speech-refinement steps"
+      : "Student → interleaved text, speech and control tokens";
     root.querySelector("#flow-diagram").innerHTML = `
       <svg viewBox="0 0 1140 600" role="img" aria-labelledby="flow-svg-title flow-svg-description">
         <title id="flow-svg-title">WaveRL: speech input, waveform bridging, teacher feedback and student learning</title>
@@ -70,7 +73,7 @@
         ${text("POLICY UPDATE · STUDENT ONLY", 783, 12, "edge-label")}
         ${box(20, 44, 139, 100, "input", "0", text("Input speech", 69.5, 26) + wave(18, 62, 105, 33, 23) + text("x", 69.5, 91, "node-sub"))}
         ${box(193, 44, 159, 100, "input", "0", text("Audio encoder", 79.5, 26) + featureGrid(48, 40, 8, 4, 8) + text("frozen input modules", 79.5, 91, "node-sub"))}
-        ${box(390, 44, 245, 100, "student", "0 1 5", text(architecture === "fun" ? "Fun-Audio-Chat-8B" : "StepAudio2-mini", 122.5, 29) + text(architecture === "fun" ? "Shared LLM + speech-token decoder" : "Shared text / speech generation", 122.5, 56, "node-sub") + text("πθ · trainable", 122.5, 83, "node-math"))}
+        ${box(390, 44, 245, 100, "student", "0 1 5", text(architecture === "fun" ? "Fun-Audio-Chat-8B" : "StepAudio2-mini", 122.5, 29) + text(architecture === "fun" ? "Shared LLM · text-conditioned speech" : "Shared text / speech generation", 122.5, 56, "node-sub") + text("πθ · trainable", 122.5, 83, "node-math"))}
         ${box(680, 44, 184, 95, "text", "1 3 4", text("Response text", 92, 28) + text("tᵢ", 92, 53, "node-math") + text("+ expressive condition c", 92, 78, "node-sub"))}
         ${box(913, 44, 195, 95, "teacher", "4", text("Semantic judge", 97.5, 28) + text("Jψ(xᵗᵉˣᵗ, tᵢ)", 97.5, 56, "node-math") + text("frozen · score 1–5", 97.5, 79, "node-sub"))}
         <g class="candidate-group" data-flow-stages="1 2"><rect x="20" y="211" width="662" height="189" rx="10"/><text x="36" y="199" class="edge-label">G = 4 RESPONSES TO THE SAME REQUEST</text>${text("Native speech tokens", 111, 237)}${text("Audio waveform", 350, 237)}${text("Teacher speech tokens", 575, 237)}${text("Dₛ · frozen", 226, 256, "edge-label")}${text("Eₜ · frozen", 461, 256, "edge-label")}
@@ -95,14 +98,58 @@
     { title: "Compare the group. Update the student.", description: "Rewards are normalized within each candidate group. The resulting advantages enter a clipped GRPO objective with reference KL regularization. Only the student generation policy is updated; reward models stay frozen.", equation: "Âᵢ = (Rᵢ − μ<sub>R</sub>) / (σ<sub>R</sub> + δ)" },
   ];
 
+  const funGeneration = {
+    title: "Shared context. Text-conditioned speech.",
+    description: "The shared LLM runs once per group. Its Text Head provides text conditioning to the Speech Refined Head, together with the shared hidden states. Five autoregressive refinement steps produce five speech tokens, which the detokenizer converts to audio. Text and speech history feed the next shared step. WaveRL trains the shared LLM and both heads; input audio modules stay frozen.",
+    equation: "1 shared step · 5 speech-refinement steps<br>G = 4 complete response candidates",
+  };
+
+  function funGenerationDiagram() {
+    const node = (id, x, y, width, height, theme, label) => `<g class="fun-node fun-${theme}" data-fun-node="${id}"><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="5"/>${text(label, x + width / 2, y + height / 2 + 6, "fun-label")}</g>`;
+    const edge = (from, to, path, theme, extra = "") => `<path class="fun-edge fun-${theme} ${extra}" data-from="${from}" data-to="${to}" d="${path}" marker-end="url(#fun-arrow)"/>`;
+    return `<defs><marker id="fun-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#718b7e" stroke-width="1.5"/></marker></defs>
+      ${edge("text-prompt", "shared-llm", "M72 453V411", "input")}
+      ${edge("input-speech", "speech-encoder", "M221 514V506", "input")}
+      ${edge("speech-encoder", "adapter", "M221 481V468", "input")}
+      ${edge("adapter", "shared-llm", "M221 443V411", "input")}
+      ${edge("history", "shared-llm", "M407 447V411", "history")}
+      ${edge("shared-llm", "text-head", "M342 371V321", "text")}
+      ${edge("shared-llm", "speech-refined-head", "M120 371V203", "shared")}
+      ${edge("text-head", "text-token", "M342 287V260", "text")}
+      ${edge("text-token", "speech-refined-head", "M342 232V203", "text")}
+      ${edge("speech-refined-head", "speech-refined-head", "M490 184H511V221H455V203", "speech", "fun-refinement-loop")}
+      ${edge("speech-refined-head", "speech-tokens", "M342 165V138", "speech")}
+      ${edge("speech-tokens", "detokenizer", "M342 116V90", "output")}
+      ${edge("detokenizer", "output-waveform", "M342 58V40", "output")}
+      ${edge("speech-tokens", "history", "M473 127H526V431H458V447", "history", "fun-feedback")}
+      ${edge("text-token", "history", "M395 246H526", "history", "fun-feedback")}
+      <g class="fun-waveform" data-fun-node="output-waveform">${wave(276, 23, 133, 24, 32)}</g>
+      ${node("detokenizer", 195, 58, 295, 32, "output", "Speech Detokenizer")}
+      ${text("Speech tokens", 215, 131, "fun-caption", "end")}
+      <g data-fun-node="speech-tokens">${Array.from({length:5}, (_, i) => `<g class="fun-token fun-speech" data-refinement-step="${i + 1}"><rect x="${232 + i * 49}" y="116" width="42" height="22" rx="4"/>${text(`u${["₁", "₂", "₃", "₄", "₅"][i]}`, 253 + i * 49, 132, "fun-label")}</g>`).join("")}</g>
+      ${node("speech-refined-head", 96, 165, 394, 38, "speech", "Speech Refined Head")}
+      ${text("5 passes", 474, 241, "fun-caption")}
+      ${node("text-token", 289, 232, 106, 28, "text", "Text token")}
+      ${node("text-head", 195, 287, 295, 34, "text", "Text Head")}
+      ${text("1 shared pass", 357, 350, "fun-caption", "start")}
+      ${text("Shared", 133, 329, "fun-caption", "start")}${text("states", 133, 348, "fun-caption", "start")}
+      ${node("shared-llm", 24, 371, 466, 40, "shared", "Shared LLM Layer")}
+      <g data-fun-node="text-prompt">${text("Text prompt", 72, 474, "fun-caption")}</g>
+      ${node("adapter", 157, 443, 128, 25, "input", "Adapter")}
+      ${node("speech-encoder", 157, 481, 128, 25, "input", "Speech Encoder")}
+      <g data-fun-node="input-speech">${wave(166, 528, 111, 20, 26)}</g>
+      <g class="fun-history" data-fun-node="history"><rect class="fun-history-text" x="317" y="447" width="26" height="22" rx="3"/>${text("t", 330, 463, "fun-label")}${text("+", 353, 463, "fun-label")}${cells(363, 447, 5, "fun-history-speech", 20)}${text("Previous text + speech", 407, 494, "fun-caption")}${text("Next shared step", 407, 515, "fun-caption")}</g>`;
+  }
+
   function renderDetail() {
-    let body = "", description = "";
+    let body = "", description = "", height = 218;
     if (stage === 0) {
       body = text("INPUT AUDIO", 82, 24, "detail-kicker") + text("NATIVE AUDIO FEATURES", 287, 24, "detail-kicker") + text("CONTEXT", 476, 24, "detail-kicker") + wave(12, 104, 142, 72, 37) + arrow(173, 102) + featureGrid(229, 61, 12, 8, 10) + arrow(370, 102) + chip(418, 78, 116, "Student LALM", "student-chip") + text("Frozen audio encoder", 287, 178, "detail-label") + '<rect class="scan-line" x="226" y="58" width="2" height="82" rx="1"/>';
       description = "A schematic waveform is encoded into native audio features and fed to the student.";
     } else if (stage === 1 && architecture === "fun") {
-      body = chip(18, 89, 147, "Shared LLM", "student-chip") + '<path class="detail-arrow" d="M166 104h28V53h29m-29 51v51h29"/>' + chip(224, 38, 180, "Text projection", "text-chip") + chip(224, 140, 180, "Speech-token decoder", "student-chip") + arrow(408, 53, 34) + text("tᵢ", 486, 62, "detail-math") + arrow(408, 155, 34) + text("uᵢ", 486, 164, "detail-math") + text("Both generation branches train in Ours.", 270, 204, "detail-label");
-      description = "Fun-Audio-Chat has a shared LLM, text projection and separate speech-token decoder.";
+      body = funGenerationDiagram();
+      description = "Fun-Audio-Chat: a shared LLM supplies hidden states and text conditioning to a Speech Refined Head. Five autoregressive passes generate speech tokens for the detokenizer. Previous text and speech feed the next shared step. Input speech passes through the speech encoder and adapter.";
+      height = 547;
     } else if (stage === 1) {
       body = chip(121, 24, 297, "Shared generation model", "student-chip") + '<path class="detail-arrow" d="M270 55v33m-4-5 4 5 4-5"/>' + chip(12, 106, 77, "text", "text-chip") + chip(99, 106, 77, "speech", "student-chip") + chip(186, 106, 77, "control", "control-chip") + chip(273, 106, 77, "text", "text-chip") + chip(360, 106, 77, "speech", "student-chip") + text("…", 478, 128, "detail-math") + text("One native interleaved stream · schematic token groups", 270, 178, "detail-label");
       description = "StepAudio2-mini generates text, speech and control tokens in one native interleaved stream.";
@@ -123,7 +170,7 @@
       body = text("CANDIDATE REWARDS", 107, 22, "detail-kicker") + text("GROUP ADVANTAGES", 311, 22, "detail-kicker") + [0, 1, 2, 3].map((i) => chip(55, 41 + i * 38, 104, `R${["₁", "₂", "₃", "₄"][i]}`, "reward-chip") + arrow(178, 56 + i * 38, 42) + chip(248, 41 + i * 38, 126, `Â${["₁", "₂", "₃", "₄"][i]}`, "reward-chip")).join("") + '<path class="detail-arrow" d="M389 56h15v114h-15m15-57h19"/>' + chip(428, 97, 107, "GRPO", "student-chip") + text("μR, σR from the same four responses", 270, 210, "detail-label");
       description = "Four candidate rewards become group-relative advantages for GRPO; no numeric reward outcomes are simulated.";
     }
-    root.querySelector("#flow-detail").innerHTML = detailSVG(body, description);
+    root.querySelector("#flow-detail").innerHTML = detailSVG(body, description, height);
   }
 
   function renderMask() {
@@ -145,12 +192,23 @@
     root.querySelectorAll("[data-flow-stages]").forEach((element) => element.classList.toggle("is-active", element.dataset.flowStages.split(" ").includes(String(stage))));
     tabs.forEach((tab, i) => { tab.setAttribute("aria-selected", String(i === stage)); tab.tabIndex = i === stage ? 0 : -1; });
     root.querySelector("#flow-panel").setAttribute("aria-labelledby", `flow-tab-${stage}`);
-    root.querySelector("#flow-title").textContent = steps[stage].title;
-    root.querySelector("#flow-description").textContent = steps[stage].description;
-    root.querySelector("#flow-equation").innerHTML = steps[stage].equation;
+    const content = stage === 1 && architecture === "fun" ? funGeneration : steps[stage];
+    root.querySelector("#flow-title").textContent = content.title;
+    root.querySelector("#flow-description").textContent = content.description;
+    root.querySelector("#flow-equation").innerHTML = content.equation;
     mask.hidden = stage !== 4;
     renderDetail();
     renderMask();
+    renderGenerationProgress();
+  }
+
+  function renderGenerationProgress() {
+    if (architecture !== "fun" || stage !== 1 || root.dataset.playing !== "true") {
+      delete root.dataset.generationPhase;
+      return;
+    }
+    const phases = ["text", "speech-1", "speech-2", "speech-3", "speech-4", "speech-5", "waveform", "feedback"];
+    root.dataset.generationPhase = phases[Math.min(phases.length - 1, Math.floor(elapsed / duration * phases.length))];
   }
 
   function tick(now) {
@@ -158,11 +216,13 @@
     lastFrame = now;
     if (elapsed >= duration) renderStep((stage + 1) % steps.length);
     root.style.setProperty("--flow-progress", String(Math.min(1, elapsed / duration)));
+    renderGenerationProgress();
     frame = requestAnimationFrame(tick);
   }
   function updatePlayback() {
     const running = requestedPlay && visible && !document.hidden;
     root.dataset.playing = String(running);
+    renderGenerationProgress();
     play.textContent = requestedPlay ? "Pause sequence" : "Play sequence";
     play.setAttribute("aria-pressed", String(requestedPlay));
     if (frame !== null) cancelAnimationFrame(frame);
