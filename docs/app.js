@@ -17,6 +17,58 @@ function stopAudio() {
   $$("audio").forEach((audio) => audio.pause());
 }
 
+const overview = $("#video");
+let suspendingOverview = false;
+
+function suspendOverview() {
+  overview.muted = true;
+  if (!overview.paused) {
+    suspendingOverview = true;
+    overview.pause();
+  }
+}
+
+function wireOverview() {
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const demos = $("#demo-grid");
+  let visible = false;
+  let pausedByViewer = false;
+  const listening = () => $$("#demo-grid audio").some((audio) => !audio.paused && !audio.ended);
+  const available = () => visible && !document.hidden && !listening();
+
+  function syncPlayback() {
+    if (!available()) {
+      suspendOverview();
+    } else if (overview.paused && !pausedByViewer && !motion.matches) {
+      overview.muted = true;
+      // Native controls remain available when the browser blocks autoplay.
+      overview.play().catch(() => {});
+    }
+  }
+
+  overview.addEventListener("pause", () => {
+    if (!suspendingOverview && available()) pausedByViewer = true;
+    suspendingOverview = false;
+  });
+  overview.addEventListener("play", () => {
+    pausedByViewer = false;
+    if (listening() || document.hidden) suspendOverview();
+  });
+  overview.addEventListener("volumechange", () => {
+    if (!overview.muted && listening()) suspendOverview();
+  });
+  // Media events do not bubble. Capture also covers samples on subsequent pages.
+  demos.addEventListener("play", suspendOverview, true);
+  demos.addEventListener("pause", syncPlayback, true);
+  document.addEventListener("visibilitychange", syncPlayback);
+  motion.addEventListener("change", () => motion.matches ? suspendOverview() : syncPlayback());
+  if (!window.IntersectionObserver) return;
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+    syncPlayback();
+  }, { threshold: 0.2 }).observe(overview);
+}
+
 function playerMarkup(record, description) {
   return `<div class="audio-player">
       <button class="play-button" type="button" aria-label="Play ${escapeHTML(description)}">${playIcon}</button>
@@ -60,6 +112,7 @@ function wireAudio() {
     };
     const toggle = async () => {
       if (!audio.paused) { audio.pause(); return; }
+      suspendOverview();
       stopAudio();
       try {
         if (audio.ended) audio.currentTime = 0;
@@ -242,5 +295,6 @@ async function main() {
     console.error(error);
   }
 }
+wireOverview();
 wireCitation();
 main();
