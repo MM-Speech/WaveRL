@@ -37,9 +37,7 @@ html { scroll-padding-top: 76px; }
 .hero { padding-top: 46px; }
 h1 { max-width: 1080px; margin-inline: auto; font-family: var(--sans); font-size: clamp(30px, 3.25vw, 43px); font-weight: 650; line-height: 1.2; letter-spacing: -1.1px; }
 .paper-name { color: var(--accent); font-weight: 750; }
-.hero-overview { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: 36px; align-items: center; }
-.hero-overview video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: 10px; background: #090915; }
-.project-intro { max-width: 850px; margin: 0 auto; font-size: 17px; line-height: 1.75; color: var(--muted); text-align: left; }
+.project-intro { max-width: 850px; margin: 22px auto 0; font-size: 17px; line-height: 1.75; color: var(--muted); text-align: center; }
 .hero-actions { flex-wrap: wrap; gap: 9px; margin: 26px 0 0; }
 .button { border-radius: 20px; min-height: 38px; padding: 7px 16px; font-size: 14px; font-weight: 400; }
 .button svg { width: 16px; height: 16px; }
@@ -53,17 +51,6 @@ h1 { max-width: 1080px; margin-inline: auto; font-family: var(--sans); font-size
 .resource-link .github-icon { fill: currentColor; stroke: none; }
 .resource-link small { color: var(--muted); font-size: 11px; }
 .button-secondary.resource-placeholder:hover { background: #fff; border-color: #d4d4d4; }
-@media (min-width: 961px) {
-  .hero-actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 9px; }
-  .hero-actions .button { grid-column: span 3; min-height: 42px; }
-  .hero-actions [data-resource] { grid-column: span 2; display: grid; grid-template-columns: auto auto; gap: 2px 9px; padding: 6px 0; border: 0; text-align: left; line-height: 1.25; }
-  .hero-actions [data-resource] svg { grid-row: span 2; width: 21px; height: 21px; }
-}
-@media (max-width: 960px) {
-  .hero-overview { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
-  .hero-overview video { max-width: 620px; margin-inline: auto; }
-  .project-intro { text-align: center; }
-}
 .paper-overview { margin-top: 38px; margin-bottom: 0; }
 .paper-overview img { width: 100%; }
 .paper-overview figcaption { display: block; max-width: 900px; margin: 18px auto 0; text-align: center; font-size: 17px; line-height: 1.65; color: var(--muted); }
@@ -401,4 +388,4 @@ tbody td.best, tbody tr.ours-row td.best { text-decoration: none; font-weight: 7
   .interval-range { font-size: 12px; }
 }
 
-@media (max-width: 720px) { .project-intro { font-size: 16px; line-height: 1.7; } }
+@media (max-width: 720px) { .project-intro { font-size: 16px; line-height: 1.7; margin-top: 18px; } }
