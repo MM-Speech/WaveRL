@@ -122,3 +122,21 @@ Teacher comparison on **Fun-Audio-Chat-8B**, including both Qwen3-TTS and CosyVo
 | StepAudio2-mini | [English](Code/StepAudio2-mini/README.md) · [中文](Code/StepAudio2-mini/README.zh-CN.md) |
 
 The guides cover environment setup, local resource paths, training, and inference. The experiments were trained on **PPU-ZW810 accelerators**.
+
+## Citation
+
+If you use WaveRL in your research, please cite our [paper](https://arxiv.org/abs/2612.18324).
+
+```bibtex
+@misc{liang2026waverlreinforcementlearningexpressive,
+  title={WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models},
+  author={Tianle Liang and Chong Deng and Yifu Chen and Shengpeng Ji and Yijun Chen and
+          Jingyu Lu and Qian Chen and Xiangang Li and Xiaoda Yang and Changhao Pan and
+          Yangzhuo Li and Fan Zhuo and Zhou Zhao},
+  year={2026},
+  eprint={2612.18324},
+  archivePrefix={arXiv},
+  primaryClass={cs.SD},
+  url={https://arxiv.org/abs/2612.18324},
+}
+```

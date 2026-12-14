@@ -198,6 +198,31 @@ function wireControls() {
 
 }
 
+function wireCitation() {
+  const button = $("#copy-citation");
+  const label = button.querySelector("span");
+  const code = $("#bibtex");
+  const status = $("#citation-status");
+  let timer;
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    clearTimeout(timer);
+    status.textContent = "";
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      label.textContent = "Copied!";
+    } catch {
+      window.getSelection()?.selectAllChildren(code);
+      status.textContent = "Use your device’s Copy command to copy the selected BibTeX.";
+      label.textContent = "Copy BibTeX";
+    }
+    timer = setTimeout(() => {
+      label.textContent = "Copy BibTeX";
+      status.textContent = "";
+    }, 3000);
+  });
+}
+
 async function main() {
   try {
     const [samples, results] = await Promise.all(["data/samples.json", "data/results.json"].map(async (path) => {
@@ -217,4 +242,5 @@ async function main() {
     console.error(error);
   }
 }
+wireCitation();
 main();

@@ -233,6 +233,12 @@ tbody td.best, tbody tr.ours-row td.best { text-decoration: none; font-weight: 7
 .parameter-findings strong span { font-size: 18px; }
 .parameter-findings b { color: var(--ink); }
 .parameter-findings p { font-size: 13px; line-height: 1.65; }
+.citation-section { max-width: 960px; }
+.citation-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+#copy-citation { min-width: 140px; }
+#citation-status:not(:empty) { text-align: right; color: var(--muted); font-size: 14px; margin: -10px 0 8px; }
+.citation-section pre { margin: 0; padding: clamp(14px, 3vw, 24px); background: var(--soft); border: 1px solid #e5e5e5; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.citation-section code { font: 14px/1.65 ui-monospace, Menlo, Consolas, monospace; }
 .site-footer { border-top: 1px solid #ededed; padding: 23px 0; }
 .site-footer .wordmark { font-family: var(--sans); font-size: 17px; }
 .site-footer p, .site-footer>a:last-child { font-size: 13px; }

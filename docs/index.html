@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="styles.css?v=audio-display-20261211">
   <link rel="stylesheet" href="method-flow.css?v=fun-architecture-20261212">
   <link rel="stylesheet" href="experiments.css">
-  <link rel="stylesheet" href="editorial.css?v=audio-pagination-20261211">
+  <link rel="stylesheet" href="editorial.css?v=citation-20261214">
   <script src="method-flow.js?v=fun-architecture-20261212" defer></script>
-  <script src="app.js?v=audio-pagination-20261211" defer></script>
+  <script src="app.js?v=citation-20261214" defer></script>
   <script src="experiments.js?v=paper-20261211" defer></script>
   <script src="evidence.js?v=paper-20261211" defer></script>
 </head>
@@ -161,6 +161,27 @@
       </div>
     </section>
 
+    <section class="section wrap citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="citation-heading">
+        <h2 id="citation-title">Citation</h2>
+        <button type="button" class="button button-secondary" id="copy-citation" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10.5" height="11" rx="2"/><path d="M12.5 4.5V4a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2H5"/></svg>
+          <span aria-live="polite">Copy BibTeX</span>
+        </button>
+      </div>
+      <p id="citation-status" role="status"></p>
+      <pre><code id="bibtex">@misc{liang2026waverlreinforcementlearningexpressive,
+  title={WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models},
+  author={Tianle Liang and Chong Deng and Yifu Chen and Shengpeng Ji and Yijun Chen and
+          Jingyu Lu and Qian Chen and Xiangang Li and Xiaoda Yang and Changhao Pan and
+          Yangzhuo Li and Fan Zhuo and Zhou Zhao},
+  year={2026},
+  eprint={2612.18324},
+  archivePrefix={arXiv},
+  primaryClass={cs.SD},
+  url={https://arxiv.org/abs/2612.18324},
+}</code></pre>
+    </section>
   </main>
   <footer class="site-footer wrap"><a class="wordmark" href="#">WaveRL</a><p>Expressive speech distillation through reinforcement learning.</p><a href="#paper-title">Back to top</a></footer>
 
